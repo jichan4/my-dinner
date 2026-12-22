@@ -6,11 +6,12 @@ GitHub Actions의 **Run workflow** 버튼을 누르면 Cloudflare Workers AI가 
 
 - **Node.js 26 Active LTS**, 내장 `fetch`, GitHub REST API (외부 npm 패키지 없음)
 - **GitHub Actions**: `workflow_dispatch` 수동 실행, `actions/checkout@v6`, `actions/setup-node@v6`
-- **AI 메뉴 추천**: `@cf/meta/llama-3.1-8b-instruct-fp8-fast`
+- **AI 메뉴 추천**: `@cf/google/gemma-4-26b-a4b-it`
 - **음식 이미지**: `@cf/black-forest-labs/flux-1-schnell`
 - **이미지 저장**: 공개 GitHub 저장소의 `images/YYYY-MM-DD/<실행ID>-<시도번호>.jpg` (일부 응답은 `.png`)
 - **결과**: `[오늘의 저녁] YYYY-MM-DD - 메뉴 이름` 형식의 GitHub Issue (한국시간 기준)
 
+2026년 12월 확인된 모델 카탈로그에서 기존 Llama 후보가 목록에 없어서, Cloudflare가 무료 플랜 모델로 안내하는 Gemma 4를 선택했습니다.
 모델 이름은 `src/prompt.mjs` 상수로 분리했습니다. AI 모델 및 무료 지원 여부는 Cloudflare 서비스 정책에 따라 변경될 수 있습니다.
 
 ## 사전 준비: GitHub Repository Secrets
@@ -81,6 +82,7 @@ Cloudflare Workers AI의 Workers Free 플랜에는 **하루 10,000 Neurons** 무
 
 참고 공식 문서:
 - https://developers.cloudflare.com/workers-ai/platform/pricing/
+- https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/
 - https://developers.cloudflare.com/workers-ai/models/flux-1-schnell/
 - https://developers.cloudflare.com/workers-ai/get-started/rest-api/
 - https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/
