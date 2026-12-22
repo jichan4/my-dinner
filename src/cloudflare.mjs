@@ -64,11 +64,11 @@ export async function generateMenu({ date, recentNames, accountId, apiKey, fetch
         { role: 'system', content: '당신은 한국어 저녁 메뉴 추천 도우미입니다. 반드시 JSON 객체 하나만 출력하세요.' },
         { role: 'user', content: prompt },
       ],
-      max_tokens: 600,
-      temperature: 0.85,
+      max_completion_tokens: 1100,
+      temperature: 0.75,
     }, { accountId, apiKey, fetcher, sleep });
     try {
-      return parseMenuResponse(typeof response === 'string' ? response : response?.response, recentNames);
+      return parseMenuResponse(typeof response === 'string' ? response : (response?.response ?? response?.choices?.[0]?.message?.content), recentNames);
     } catch (error) {
       lastError = error;
       if (i < 2) console.warn(`AI 응답 형식 또는 메뉴 중복 확인 실패 (${i + 1}/3). 재요청합니다.`);
