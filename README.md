@@ -4,7 +4,7 @@ GitHub Actions의 **Run workflow** 버튼을 누르면 Cloudflare Workers AI가 
 
 ## 기술 구성
 
-- **Node.js 24 LTS**, 내장 `fetch`, GitHub REST API (외부 npm 패키지 없음)
+- **Node.js 26 Active LTS**, 내장 `fetch`, GitHub REST API (외부 npm 패키지 없음)
 - **GitHub Actions**: `workflow_dispatch` 수동 실행, `actions/checkout@v6`, `actions/setup-node@v6`
 - **AI 메뉴 추천**: `@cf/meta/llama-3.1-8b-instruct-fp8-fast`
 - **음식 이미지**: `@cf/black-forest-labs/flux-1-schnell`
@@ -102,7 +102,7 @@ Cloudflare Workers AI의 Workers Free 플랜에는 **하루 10,000 Neurons** 무
 
 ## 로컬 테스트
 
-Node.js 24 권장 (Node.js 22에서도 테스트 가능). Cloudflare API Key가 없어도 네트워크 호출을 Mock으로 대체하는 테스트를 실행할 수 있습니다.
+Node.js 26 권장 (Mock 테스트는 Node.js 22에서도 검증됨). Cloudflare API Key가 없어도 네트워크 호출을 Mock으로 대체하는 테스트를 실행할 수 있습니다.
 
 ```bash
 node --check src/index.mjs
