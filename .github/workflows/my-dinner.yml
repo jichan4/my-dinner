@@ -1,0 +1,44 @@
+name: Today's Dinner Recommendation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: my-dinner-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  recommend-dinner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Run local checks
+        run: |
+          node --check src/index.mjs
+          node --check src/cloudflare.mjs
+          node --check src/github.mjs
+          node --check src/prompt.mjs
+          node --test test/*.test.mjs
+
+      - name: Generate dinner recommendation and GitHub Issue
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: node src/index.mjs
