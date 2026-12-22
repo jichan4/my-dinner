@@ -121,3 +121,12 @@ test('이미지 실패 시 텍스트 Issue로 이어진다', async () => {
   assert.equal(result.imageUrl, null);
   assert.match(body, /이미지를 생성하거나 저장하지 못했습니다/);
 });
+
+
+test('Gemma 4 choices 응답 형식에서 메뉴를 추출한다', async () => {
+  const generated = await generateMenu({ date: '2026-12-22', recentNames: [], accountId: env.CF_ACCOUNT_ID, apiKey: env.CF_API_KEY,
+    fetcher: async () => jsonResponse({ success: true, result: { choices: [{ message: { content: JSON.stringify(menu) } }] } }),
+    sleep: async () => {},
+  });
+  assert.equal(generated.name, '김치찌개');
+});
