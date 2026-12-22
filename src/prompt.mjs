@@ -1,4 +1,4 @@
-export const TEXT_MODEL = '@cf/meta/llama-3.1-8b-instruct-fp8-fast';
+export const TEXT_MODEL = '@cf/google/gemma-4-26b-a4b-it';
 export const IMAGE_MODEL = '@cf/black-forest-labs/flux-1-schnell';
 
 export function todayKst(now = new Date()) {
